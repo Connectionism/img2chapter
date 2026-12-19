@@ -1,0 +1,29 @@
+# img2chapter 运行依赖（全部可离线使用，识别过程绝不联网）
+# 安装：python -m pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple
+
+Pillow>=9.0            # 读图、缩放、EXIF 转正
+numpy>=1.21            # 图像矩阵
+jieba>=0.42            # 中文分词：章节标题、上下文纠错、识别后审查
+PyYAML>=6.0            # config.yaml 读写
+
+# ---------------- 推荐识别引擎：RapidOCR（PP-OCRv4 中文，模型随包离线）----------------
+rapidocr-onnxruntime>=1.3
+# 显卡加速可选：把 onnxruntime 换为版本匹配的 onnxruntime-gpu
+#   CUDA 11.8 + cuDNN 8 -> onnxruntime-gpu<=1.17.x
+#   CUDA 12 + cuDNN 9   -> onnxruntime-gpu>=1.18
+
+# ---------------- 可选：TrOCR（英文印刷体；中文不如 RapidOCR）----------------
+# 模型下载见 README「识别模型下载」：microsoft/trocr-base-printed
+# transformers>=4.30
+# torch>=2.0   # 需要显卡时安装 CUDA 版：pip install torch --index-url https://download.pytorch.org/whl/cu121
+
+# ---------------- 可选：Tesseract（系统程序 + pytesseract）----------------
+# pytesseract>=0.3
+# 中文模型 chi_sim.traineddata 下载见 README
+
+# ---------------- 可选：其它引擎（首次需联网下模型，离网模式默认禁用）----------------
+# paddleocr>=2.7
+# easyocr>=1.7
+
+# ---------------- 可选：提速/切字增强 ----------------
+# opencv-python>=4.5

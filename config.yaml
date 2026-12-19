@@ -1,0 +1,93 @@
+runtime:
+  offline: true
+  device: auto
+input:
+  recursive: true
+  dedupe: true
+  max_side: 2400
+  auto_upscale: true
+  min_line_height: 18
+  max_side_cap: 3600
+preprocess:
+  enabled: true
+  auto_orient: true
+  orient_min_confidence: 1.04
+  deskew: true
+  max_skew: 12.0
+  min_skew: 0.6
+  suppress_blobs: true
+  blob_density: 0.85
+  denoise: true
+  contrast: true
+ocr:
+  engine: rapidocr
+  min_score: 0.35
+  options:
+    model: ''
+    detector: auto
+    max_batch: 8
+    fp16: true
+    retry_detection: true
+    upscale_below: 0
+    det_limit_side_len: 1600
+    det_limit_type: max
+    det_db_box_thresh: 0.4
+    det_db_thresh: 0.3
+    det_db_unclip_ratio: 1.8
+    drop_score: 0.3
+  allow_mock_fallback: false
+postprocess:
+  enabled: true
+  engine: context
+  min_freq: 80
+  min_ratio: 8.0
+  max_window: 4
+  min_gain: 0.5
+  bigram_weight: 0.6
+  max_changes: 60
+  lexicon: []
+  lexicon_file: ''
+  userdicts: []
+review:
+  enabled: true
+  min_freq: 80
+  min_ratio: 10.0
+  max_window: 4
+  max_changes: 80
+  single_char_trust: 5000
+  rare_char: 2000
+  note_char: 300
+  strong_freq: 1200
+  doc_min_count: 1
+  report: true
+exclusions:
+  enabled: false
+  regions: []
+  per_image: {}
+layout:
+  paragraph_gap: 1.25
+  normalize_width: true
+  drop_running_headers: true
+  header_band: 0.12
+segment:
+  engine: heuristic
+  min_chars: 150
+  max_chars: 2600
+  threshold: 0.55
+  window_chars: 260
+  debug: false
+  options: {}
+title:
+  engine: auto
+  max_chars: 30
+  top_keywords: 4
+  options: {}
+export:
+  dir: output
+  formats:
+  - txt
+  encoding: utf-8-sig
+  header: true
+  index_file: true
+  full_text: true
+  filename_max: 60

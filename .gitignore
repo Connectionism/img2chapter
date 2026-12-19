@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 任务输出与日志
+output/
+logs/
+*.log
+*.tmp
+
+# 模型权重（体积大，按 README 自行下载到 models/）
+models/
+*.safetensors
+*.bin
+*.onnx
+*.pt
+*.pth
+
+# 训练/数据集产物
+notebooks/
+datasets/
+dataset/
+userdict/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
